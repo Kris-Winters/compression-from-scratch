@@ -1,0 +1,96 @@
+#include <iostream>
+#include <memory>
+#include <fstream>
+#include <iostream>
+#include <array>
+#include <vector>
+#include <cstdint>
+#include <algorithm>
+#include <string>
+
+struct node
+{
+    uint8_t letter;
+    int amount;
+    std::unique_ptr<node> left;
+    std::unique_ptr<node> right;
+};
+
+int printnodes(const std::unique_ptr<node>& n,std::string string,std::array<std::string,256>& codes){
+    if(n->left==NULL && n->right==NULL){
+        std::cout << n->letter << " came "<< n->amount<<" times int his file with code: "<< string<<"\n";
+        codes[(int)n->letter] = string;
+        
+    }
+    else {
+        if(n->left!=NULL){
+            printnodes(n->left,string+"0",codes);
+        };
+        if (n->right!=NULL){
+            printnodes(n->right,string+"1",codes);
+        };
+    };
+    return NULL;
+};
+int main() {
+    std::ifstream inputf("testdata/ananas.txt",std::ios::binary);
+    std::vector<uint8_t> vect = {};
+    std::array<int,256> arr = {};
+
+    if (!inputf) {
+        std::cout << "Kan ananas.txt niet openen\n";
+        return 1;
+    }
+    char c;
+
+    while (inputf.get(c)) {
+        vect.push_back(c);
+    };
+
+    for(int v : vect){
+        arr[v]++;
+    };
+    std::vector<std::unique_ptr<node>> nodes = {};
+
+    for(int i=0;i<256;i++){
+        if(arr[i]!=0){
+            auto n = std::make_unique<node>();
+            n->letter = (uint8_t) i;
+            n->amount = arr[i];
+            nodes.push_back(std::move(n));
+        };
+        
+    };
+    std::sort(nodes.begin(), nodes.end(), [](const std::unique_ptr<node>& a, const std::unique_ptr<node>& b) {
+        return a->amount < b->amount;
+    });
+
+    while(nodes.size()>1){
+        auto nr1 = std::move(nodes[0]);
+        auto nr2 = std::move(nodes[1]);
+        nodes.erase(nodes.begin());
+        nodes.erase(nodes.begin());
+        auto root = std::make_unique<node>();
+
+        root-> amount = std::move(nr1->amount+nr2->amount);
+        root-> left = std::move(nr1);
+        root-> right = std::move(nr2);
+        
+
+        nodes.push_back(std::move(root));
+        
+        std::sort(nodes.begin(), nodes.end(), [](const std::unique_ptr<node>& a, const std::unique_ptr<node>& b) {
+        return a->amount < b->amount;
+        });
+
+    };
+    std::array<std::string,256> codes = {};
+    printnodes(std::move(nodes[0]),"",codes);
+
+    for(int k=0;k<256;k++){
+        if(!codes[k].empty()){
+            std::cout << codes[k]<< " is the code of "<< (char) k<<"\n";
+        }
+    }
+
+}

@@ -1,21 +1,27 @@
 # compression-tool
 
-Idea logged on 2026-11-26: build my own file/data compression format or tool, in the spirit of zip, JPEG XL or tar.
+File compression algorithms in C++, written without compression libraries.
+
+The goal is to learn about compression. I build each algorithm myself.
+
+## Plan
+
+1. Huffman coding
+2. LZ77
+
+Each algorithm gets its own folder in `algorithms/`.
+
+## Build
+
+You need CMake and a C++20 compiler.
+
+```
+cmake -S . -B build
+cmake --build build
+```
+
+Run the programs from the repository root, because they read their test files from `testdata/`.
 
 ## Status
 
-Idea only. No code yet.
-
-## Open question: which direction?
-
-The three examples are different kinds of thing:
-
-- **zip**: bundles files and makes them smaller without losing data (archive + lossless compression).
-- **JPEG XL**: an image codec, built specifically for pictures.
-- **tar**: only bundles files into one, no compression.
-
-Still to decide:
-
-- Which of these directions (general lossless compressor, archive format, or image codec).
-- Which programming language.
-- Whether the goal is to learn how compression works or to build something to actually use.
+No code yet.

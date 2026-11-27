@@ -1,0 +1,10 @@
+build/
+cmake-build-*/
+.idea/
+.vscode/
+*.exe
+*.o
+*.obj
+
+# Personal helper script with a path that only exists on my machine.
+run.bat
