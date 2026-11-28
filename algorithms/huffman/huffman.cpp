@@ -123,6 +123,46 @@ int main() {
         
 
     }
-    std::cout << filestring;
+    std::cout << filestring<< "\n";
+
+    // save the codes in bytes
+    std::vector<uint8_t> bytes = {};
+    int counter = 0;
+    uint8_t swap = 0;
+
+   for(char c : filecode){
+        counter++;
+        
+        
+        if(c=='0'){
+            swap*=2;
+        }
+        else if(c=='1'){
+            swap*=2;
+            swap+=1;
+            
+        };
+        if(counter==8){
+            bytes.push_back(swap);
+            swap = 0;
+            counter = 0;
+        };
+        
+
+    };
+    int rest = 8-counter;
+    if(rest>0){
+        for(rest;rest>0;rest--){
+            swap*=2;
+        };
+    };
+    
+    bytes.push_back(swap);
+
+    for(int b : bytes){
+        std::cout << (int) b <<" ";
+    };
+
+
 
 }
