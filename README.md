@@ -1,4 +1,4 @@
-# compression-tool
+# compression-from-scratch
 
 File compression algorithms in C++, written without compression libraries.
 

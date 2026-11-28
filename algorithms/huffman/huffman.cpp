@@ -51,7 +51,7 @@ int main() {
         arr[v]++;
     };
     std::vector<std::unique_ptr<node>> nodes = {};
-
+    // making each node for each letter
     for(int i=0;i<256;i++){
         if(arr[i]!=0){
             auto n = std::make_unique<node>();
@@ -64,7 +64,7 @@ int main() {
     std::sort(nodes.begin(), nodes.end(), [](const std::unique_ptr<node>& a, const std::unique_ptr<node>& b) {
         return a->amount < b->amount;
     });
-
+    // making the tree
     while(nodes.size()>1){
         auto nr1 = std::move(nodes[0]);
         auto nr2 = std::move(nodes[1]);
@@ -92,5 +92,37 @@ int main() {
             std::cout << codes[k]<< " is the code of "<< (char) k<<"\n";
         }
     }
+    //replace letter with his code
+    std::string filecode ="";
+    for(int v : vect){
+        filecode+=codes[v];
+    };
+    std::cout <<filecode<<"\n";
+
+    //read the code to get the letters back
+    node* current = nodes[0].get();
+    std::string filestring = "";
+    for(char c : filecode){
+        
+        if(c=='0'){
+            current = current->left.get();
+            if(current->left == NULL && current->right == NULL){
+                filestring+=(uint8_t) current->letter;
+                current = nodes[0].get();
+            };
+        }
+        else if(c=='1'){
+            current = current->right.get();
+            if(current->left == NULL && current->right == NULL){
+                filestring+=(uint8_t) current->letter;
+                current = nodes[0].get();
+            };
+
+        };
+        
+        
+
+    }
+    std::cout << filestring;
 
 }
