@@ -32,24 +32,9 @@ int printnodes(const std::unique_ptr<node>& n,std::string string,std::array<std:
     };
     return NULL;
 };
-int main() {
-    std::ifstream inputf("testdata/ananas.txt",std::ios::binary);
-    std::vector<uint8_t> vect = {};
-    std::array<int,256> arr = {};
 
-    if (!inputf) {
-        std::cout << "Kan ananas.txt niet openen\n";
-        return 1;
-    }
-    char c;
-
-    while (inputf.get(c)) {
-        vect.push_back(c);
-    };
-
-    for(int v : vect){
-        arr[v]++;
-    };
+// builds the tree
+std::unique_ptr<node> maketree(const std::array<int,256>& arr){
     std::vector<std::unique_ptr<node>> nodes = {};
     // making each node for each letter
     for(int i=0;i<256;i++){
@@ -84,8 +69,60 @@ int main() {
         });
 
     };
+    return std::move(nodes[0]);
+};
+
+//read the code to get the letters back
+std::string decode(const std::unique_ptr<node>& tree, const std::string& filecode){
+    node* current = tree.get();
+    std::string filestring = "";
+    for(char c : filecode){
+
+        if(c=='0'){
+            current = current->left.get();
+            if(current->left == NULL && current->right == NULL){
+                filestring+=(uint8_t) current->letter;
+                current = tree.get();
+            };
+        }
+        else if(c=='1'){
+            current = current->right.get();
+            if(current->left == NULL && current->right == NULL){
+                filestring+=(uint8_t) current->letter;
+                current = tree.get();
+            };
+
+        };
+
+
+
+    }
+    return filestring;
+};
+
+int main() {
+    std::ifstream inputf("testdata/ananas.txt",std::ios::binary);
+    std::vector<uint8_t> vect = {};
+    std::array<int,256> arr = {};
+
+    if (!inputf) {
+        std::cout << "Kan ananas.txt niet openen\n";
+        return 1;
+    }
+    char c;
+
+    while (inputf.get(c)) {
+        vect.push_back(c);
+    };
+
+    for(int v : vect){
+        arr[v]++;
+    };
+
+    std::unique_ptr<node> tree = maketree(arr);
+
     std::array<std::string,256> codes = {};
-    printnodes(std::move(nodes[0]),"",codes);
+    printnodes(tree,"",codes);
 
     for(int k=0;k<256;k++){
         if(!codes[k].empty()){
@@ -99,30 +136,7 @@ int main() {
     };
     std::cout <<filecode<<"\n";
 
-    //read the code to get the letters back
-    node* current = nodes[0].get();
-    std::string filestring = "";
-    for(char c : filecode){
-        
-        if(c=='0'){
-            current = current->left.get();
-            if(current->left == NULL && current->right == NULL){
-                filestring+=(uint8_t) current->letter;
-                current = nodes[0].get();
-            };
-        }
-        else if(c=='1'){
-            current = current->right.get();
-            if(current->left == NULL && current->right == NULL){
-                filestring+=(uint8_t) current->letter;
-                current = nodes[0].get();
-            };
-
-        };
-        
-        
-
-    }
+    std::string filestring = decode(tree, filecode);
     std::cout << filestring<< "\n";
 
     // save the codes in bytes
@@ -211,5 +225,34 @@ int main() {
         readcounts[letter] = (uint8_t) c;
         std::cout << letter << " " << readcounts[letter] << "\n";
     };
+
+    // build tree again
+    std::unique_ptr<node> readtree = maketree(readcounts);
+    std::string filebytes = "";
+
+    // read the rest of the file
+    std::vector<uint8_t> readbytes = {};
+    while (in.get(c)) {
+        readbytes.push_back(c);
+    };
+    for(int b : readbytes){
+        std::cout << (int) b <<" ";
+    };
+    std::cout << "\n";
+
+    for(uint8_t i:readbytes){
+        for(int k=0;k<8;k++){
+            if(i>=128){
+                filebytes+="1";
+                i*=2;
+            }
+            else{
+                filebytes+="0";
+                i*=2;
+            };
+        };
+    };
+
+    std::cout<<filebytes;
 
 }
