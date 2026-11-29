@@ -171,7 +171,7 @@ int main() {
         return 1;
     };
 
-    // write the table first: how many letters, then every letter with its amount
+    // letter tabel
     int letters = 0;
     for(int i=0;i<256;i++){
         if(arr[i]!=0){
@@ -190,7 +190,26 @@ int main() {
     for( uint8_t by: bytes){
         out.put(by);
     };
+    out.close();
+    std::ifstream in("output/huffman.huf",std::ios::binary);
 
+    if(!in){
+        std::cout << "error occurd while trying to read the file \n";
+        return 1;
+    };
 
+    // read the table back
+    in.get(c);
+    int amountletters = (uint8_t) c;
+    std::cout << amountletters << " letters\n";
+
+    std::array<int,256> readcounts = {};
+    for(int i=0;i<amountletters;i++){
+        in.get(c);
+        uint8_t letter = (uint8_t) c;
+        in.get(c);
+        readcounts[letter] = (uint8_t) c;
+        std::cout << letter << " " << readcounts[letter] << "\n";
+    };
 
 }
