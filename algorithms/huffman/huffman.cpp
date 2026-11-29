@@ -16,31 +16,31 @@ struct node
     std::unique_ptr<node> right;
 };
 
-int printnodes(const std::unique_ptr<node>& n,std::string string,std::array<std::string,256>& codes){
+int makecodes(const std::unique_ptr<node>& n,std::string string,std::array<std::string,256>& codes){
     if(n->left==NULL && n->right==NULL){
         codes[(int)n->letter] = string;
         
     }
     else {
         if(n->left!=NULL){
-            printnodes(n->left,string+"0",codes);
+            makecodes(n->left,string+"0",codes);
         };
         if (n->right!=NULL){
-            printnodes(n->right,string+"1",codes);
+            makecodes(n->right,string+"1",codes);
         };
     };
     return NULL;
 };
 
 // builds the tree
-std::unique_ptr<node> maketree(const std::array<int,256>& arr){
+std::unique_ptr<node> maketree(const std::array<int,256>& counts){
     std::vector<std::unique_ptr<node>> nodes = {};
     // making each node for each letter
     for(int i=0;i<256;i++){
-        if(arr[i]!=0){
+        if(counts[i]!=0){
             auto n = std::make_unique<node>();
             n->letter = (uint8_t) i;
-            n->amount = arr[i];
+            n->amount = counts[i];
             nodes.push_back(std::move(n));
         };
         
@@ -104,8 +104,8 @@ std::string decode(const std::unique_ptr<node>& tree, const std::string& filecod
 
 int main() {
     std::ifstream inputf("testdata/alice29.txt",std::ios::binary);
-    std::vector<uint8_t> vect = {};
-    std::array<int,256> arr = {};
+    std::vector<uint8_t> input = {};
+    std::array<int,256> counts = {};
 
     if (!inputf) {
         std::cout << "Kan ananas.txt niet openen\n";
@@ -114,21 +114,21 @@ int main() {
     char c;
 
     while (inputf.get(c)) {
-        vect.push_back(c);
+        input.push_back(c);
     };
 
-    for(int v : vect){
-        arr[v]++;
+    for(int v : input){
+        counts[v]++;
     };
 
-    std::unique_ptr<node> tree = maketree(arr);
+    std::unique_ptr<node> tree = maketree(counts);
 
     std::array<std::string,256> codes = {};
-    printnodes(tree,"",codes);
+    makecodes(tree,"",codes);
 
     //replace letter with his code
     std::string filecode ="";
-    for(int v : vect){
+    for(int v : input){
         filecode+=codes[v];
     };
 
@@ -137,23 +137,23 @@ int main() {
     // save the codes in bytes
     std::vector<uint8_t> bytes = {};
     int counter = 0;
-    uint8_t swap = 0;
+    uint8_t currentbyte = 0;
 
    for(char c : filecode){
         counter++;
         
         
         if(c=='0'){
-            swap*=2;
+            currentbyte*=2;
         }
         else if(c=='1'){
-            swap*=2;
-            swap+=1;
+            currentbyte*=2;
+            currentbyte+=1;
             
         };
         if(counter==8){
-            bytes.push_back(swap);
-            swap = 0;
+            bytes.push_back(currentbyte);
+            currentbyte = 0;
             counter = 0;
         };
         
@@ -163,9 +163,9 @@ int main() {
     if(counter>0){
         int rest = 8-counter;
         for(rest;rest>0;rest--){
-            swap*=2;
+            currentbyte*=2;
         };
-        bytes.push_back(swap);
+        bytes.push_back(currentbyte);
     };
     
     
@@ -177,13 +177,13 @@ int main() {
     };
 
     // letter tabel
-    int letters = 0;
+    int lettercount = 0;
     for(int i=0;i<256;i++){
-        if(arr[i]!=0){
-            letters++;
+        if(counts[i]!=0){
+            lettercount++;
         };
     };
-    int y = letters;
+    int y = lettercount;
     for(int k=0;k<2;k++){
         uint8_t piece = (uint8_t)(y%256);
         out.put(piece);
@@ -191,10 +191,10 @@ int main() {
     };
 
     for(int i=0;i<256;i++){
-        if(arr[i]!=0){
+        if(counts[i]!=0){
             
             out.put((uint8_t) i);
-            int x = arr[i];
+            int x = counts[i];
             for(int k=0;k<4;k++){
                 uint8_t piece = (uint8_t)(x%256);
                 out.put(piece);
