@@ -73,26 +73,29 @@ std::unique_ptr<node> maketree(const std::array<int,256>& arr){
 };
 
 //read the code to get the letters back
-std::string decode(const std::unique_ptr<node>& tree, const std::string& filecode){
+std::string decode(const std::unique_ptr<node>& tree, const std::string& filecode,int size){
     node* current = tree.get();
     std::string filestring = "";
     for(char c : filecode){
 
-        if(c=='0'){
+        if(filestring.size()<size){
+            if(c=='0'){
             current = current->left.get();
             if(current->left == NULL && current->right == NULL){
                 filestring+=(uint8_t) current->letter;
                 current = tree.get();
             };
-        }
-        else if(c=='1'){
-            current = current->right.get();
-            if(current->left == NULL && current->right == NULL){
-                filestring+=(uint8_t) current->letter;
-                current = tree.get();
-            };
+            }
+            else if(c=='1'){
+                current = current->right.get();
+                if(current->left == NULL && current->right == NULL){
+                    filestring+=(uint8_t) current->letter;
+                    current = tree.get();
+                };
 
+            };
         };
+        
 
 
 
@@ -136,7 +139,7 @@ int main() {
     };
     std::cout <<filecode<<"\n";
 
-    std::string filestring = decode(tree, filecode);
+    std::string filestring = decode(tree, filecode,6);
     std::cout << filestring<< "\n";
 
     // save the codes in bytes
@@ -253,6 +256,13 @@ int main() {
         };
     };
 
-    std::cout<<filebytes;
+    std::cout<<filebytes<<"\n";
+    int size = 0;
+    for(int i=0;i<256;i++){
+        if(readcounts[i]!=0){
+            size+=readcounts[i];
+        };
+    };
+    std::cout<< decode(readtree,filebytes,size);
 
 }
