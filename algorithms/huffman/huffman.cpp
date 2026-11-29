@@ -18,7 +18,6 @@ struct node
 
 int printnodes(const std::unique_ptr<node>& n,std::string string,std::array<std::string,256>& codes){
     if(n->left==NULL && n->right==NULL){
-        std::cout << n->letter << " came "<< n->amount<<" times int his file with code: "<< string<<"\n";
         codes[(int)n->letter] = string;
         
     }
@@ -127,20 +126,13 @@ int main() {
     std::array<std::string,256> codes = {};
     printnodes(tree,"",codes);
 
-    for(int k=0;k<256;k++){
-        if(!codes[k].empty()){
-            std::cout << codes[k]<< " is the code of "<< (char) k<<"\n";
-        }
-    }
     //replace letter with his code
     std::string filecode ="";
     for(int v : vect){
         filecode+=codes[v];
     };
-    std::cout <<filecode<<"\n";
 
     std::string filestring = decode(tree, filecode,6);
-    std::cout << filestring<< "\n";
 
     // save the codes in bytes
     std::vector<uint8_t> bytes = {};
@@ -178,10 +170,6 @@ int main() {
     
     
 
-    for(int b : bytes){
-        std::cout << (int) b <<" ";
-    };
-
     std::ofstream out("output/huffman.huf",std::ios::binary);
     if(!out){
         std::cout << "error occurd while trying to make the file \n";
@@ -195,7 +183,12 @@ int main() {
             letters++;
         };
     };
-    out.put((uint8_t) letters);
+    int y = letters;
+    for(int k=0;k<2;k++){
+        uint8_t piece = (uint8_t)(y%256);
+        out.put(piece);
+        y=y/256;
+    };
 
     for(int i=0;i<256;i++){
         if(arr[i]!=0){
@@ -223,9 +216,16 @@ int main() {
     };
 
     // read the table back
-    in.get(c);
-    int amountletters = (uint8_t) c;
-    std::cout << amountletters << " letters\n";
+    int amountletters = 0;
+    int indexletters = 1;
+    for(int k =0;k<2;k++){
+
+        in.get(c);
+
+        amountletters += (uint8_t) c *indexletters;
+
+        indexletters*=256;
+    };
 
     std::array<int,256> readcounts = {};
     for(int i=0;i<amountletters;i++){
@@ -244,7 +244,6 @@ int main() {
         };
         
         readcounts[letter] = x;
-        std::cout << letter << " " << readcounts[letter] << "\n";
     };
 
     // build tree again
@@ -256,10 +255,6 @@ int main() {
     while (in.get(c)) {
         readbytes.push_back(c);
     };
-    for(int b : readbytes){
-        std::cout << (int) b <<" ";
-    };
-    std::cout << "\n";
 
     for(uint8_t i:readbytes){
         for(int k=0;k<8;k++){
@@ -274,14 +269,12 @@ int main() {
         };
     };
 
-    std::cout<<filebytes<<"\n";
     int size = 0;
     for(int i=0;i<256;i++){
         if(readcounts[i]!=0){
             size+=readcounts[i];
         };
     };
-    std::cout<< decode(readtree,filebytes,size);
     std::ofstream out2("output/decodedhuff.txt",std::ios::binary);
     if(!out2){
         std::cout << "error occurd while trying to make the file \n";
