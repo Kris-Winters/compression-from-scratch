@@ -5,6 +5,6 @@ cmake-build-*/
 *.exe
 *.o
 *.obj
+output/
 
-# Personal helper script with a path that only exists on my machine.
 run.bat

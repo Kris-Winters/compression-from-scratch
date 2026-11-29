@@ -150,17 +150,45 @@ int main() {
         
 
     };
-    int rest = 8-counter;
-    if(rest>0){
+    
+    if(counter>0){
+        int rest = 8-counter;
         for(rest;rest>0;rest--){
             swap*=2;
         };
+        bytes.push_back(swap);
     };
     
-    bytes.push_back(swap);
+    
 
     for(int b : bytes){
         std::cout << (int) b <<" ";
+    };
+
+    std::ofstream out("output/huffman.huf",std::ios::binary);
+    if(!out){
+        std::cout << "error occurd while trying to make the file \n";
+        return 1;
+    };
+
+    // write the table first: how many letters, then every letter with its amount
+    int letters = 0;
+    for(int i=0;i<256;i++){
+        if(arr[i]!=0){
+            letters++;
+        };
+    };
+    out.put((uint8_t) letters);
+
+    for(int i=0;i<256;i++){
+        if(arr[i]!=0){
+            out.put((uint8_t) i);
+            out.put((uint8_t) arr[i]);
+        };
+    };
+
+    for( uint8_t by: bytes){
+        out.put(by);
     };
 
 
