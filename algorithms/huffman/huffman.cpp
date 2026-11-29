@@ -104,7 +104,7 @@ std::string decode(const std::unique_ptr<node>& tree, const std::string& filecod
 };
 
 int main() {
-    std::ifstream inputf("testdata/ananas.txt",std::ios::binary);
+    std::ifstream inputf("testdata/alice29.txt",std::ios::binary);
     std::vector<uint8_t> vect = {};
     std::array<int,256> arr = {};
 
@@ -199,8 +199,15 @@ int main() {
 
     for(int i=0;i<256;i++){
         if(arr[i]!=0){
+            
             out.put((uint8_t) i);
-            out.put((uint8_t) arr[i]);
+            int x = arr[i];
+            for(int k=0;k<4;k++){
+                uint8_t piece = (uint8_t)(x%256);
+                out.put(piece);
+                x=x/256;
+            };
+            
         };
     };
 
@@ -224,8 +231,19 @@ int main() {
     for(int i=0;i<amountletters;i++){
         in.get(c);
         uint8_t letter = (uint8_t) c;
-        in.get(c);
-        readcounts[letter] = (uint8_t) c;
+        int x = 0;
+        int index = 1;
+        for(int k =0;k<4;k++){
+            
+            in.get(c);
+            
+            x += (uint8_t) c *index;
+            
+            index*=256;
+            
+        };
+        
+        readcounts[letter] = x;
         std::cout << letter << " " << readcounts[letter] << "\n";
     };
 
@@ -264,5 +282,12 @@ int main() {
         };
     };
     std::cout<< decode(readtree,filebytes,size);
-
+    std::ofstream out2("output/decodedhuff.txt",std::ios::binary);
+    if(!out2){
+        std::cout << "error occurd while trying to make the file \n";
+        return 1;
+    };
+    for(uint8_t letter : decode(readtree,filebytes,size)){
+        out2.put(letter);
+    };
 }
