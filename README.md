@@ -24,4 +24,6 @@ Run the programs from the repository root, because they read their test files fr
 
 ## Status
 
-No code yet.
+- **Huffman coding:** works. It compresses a file and decompresses it back to the same bytes.
+- **LZ77:** in progress.
+
