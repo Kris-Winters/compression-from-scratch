@@ -108,7 +108,7 @@ int main() {
     std::array<int,256> counts = {};
 
     if (!inputf) {
-        std::cout << "Kan ananas.txt niet openen\n";
+        std::cout << "can not open ananas.txt\n";
         return 1;
     }
     char c;

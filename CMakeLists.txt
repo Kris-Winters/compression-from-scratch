@@ -12,3 +12,4 @@ else()
 endif()
 
 add_executable(huffman algorithms/huffman/huffman.cpp)
+add_executable(lz77 algorithms/lz77/lz77.cpp)
