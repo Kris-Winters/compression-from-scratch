@@ -25,14 +25,17 @@ int main(){
             if(input[k]==input[i]){
                 b=k;
             };
-            
         };
         std::cout<< i << input[i];
         if(b==-1){
             std::cout << " new \n";
         }
         else{
-            std::cout << " found at index "<< b<< "\n";
+            int length = 0;
+            while(i+length<input.size() && input[b+length]==input[i+length]){
+                length++;
+            };
+            std::cout << " found at index "<< b<< " length "<< length<< "\n";
         };
         b=-1;
 
