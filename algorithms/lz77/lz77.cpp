@@ -35,9 +35,11 @@ int main(){
             while(i+length<input.size() && input[b+length]==input[i+length]){
                 length++;
             };
+            i+=length-1;
             std::cout << " found at index "<< b<< " length "<< length<< "\n";
         };
         b=-1;
+    
 
         
     };
