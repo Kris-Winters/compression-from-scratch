@@ -20,6 +20,13 @@ int main(){
         input.push_back(c);
     };
     std::cout << input.size()<<"\n";
+
+    std::ofstream out("output/lz77.lz",std::ios::binary);
+    if(!out){
+        std::cout << "error occurd while trying to make the file \n";
+        return 1;
+    };
+
     for(int i=0;i<input.size();i++){
         int length = 0;
         int best = 0;
@@ -47,6 +54,8 @@ int main(){
         }
         else{
             std::cout << " new \n";
+            out.put(0);
+            out.put(input[i]);
         }
         
         
