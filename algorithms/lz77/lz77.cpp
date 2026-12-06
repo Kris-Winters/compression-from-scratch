@@ -21,7 +21,7 @@ int main(){
     };
     std::cout << input.size()<<"\n";
 
-    std::ofstream out("output/lz77.lz",std::ios::binary);
+    std::ofstream out("output/lz77.lz7",std::ios::binary);
     if(!out){
         std::cout << "error occurd while trying to make the file \n";
         return 1;
@@ -42,30 +42,25 @@ int main(){
                 if(length>best){
                     b=k;
                     best=length;
-                };
-                
-                
-            }
-            
+                };      
+            }    
         };
         std::cout<< i << input[i];
         if(best>0){
             std::cout << " found at index "<< b<< " length "<< best<< "\n";
+            out.put(1);
+            out.put(i-b);
+            out.put(best);
+            
         }
         else{
             std::cout << " new \n";
             out.put(0);
             out.put(input[i]);
         }
-        
-        
         if(best>0){
             i+=best-1;
-        }
-    
-
-        
-        
+        } 
     };
     
 };
