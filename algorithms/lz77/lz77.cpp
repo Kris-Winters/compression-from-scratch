@@ -7,7 +7,7 @@
 
 int main(){
     
-    std::ifstream in("testdata/abc.txt",std::ios::binary);
+    std::ifstream in("testdata/alice29.txt",std::ios::binary);
     if (!in) {
             std::cout << "can not open ananas.txt\n";
             return 1;
@@ -71,27 +71,40 @@ int main(){
 
     std::vector<uint8_t> decoded = {};
 
-    reader.get(c);
-    int flag = (uint8_t) c;
-    std::cout << flag << "\n";
+    while(reader.get(c)){
+        int flag = (uint8_t) c;
 
-    if(flag == 0){
-        reader.get(c);
-        std::cout << c;
-        decoded.push_back(c);
-    }
-    else{
-        reader.get(c);
-        int distance = (uint8_t) c;
-        reader.get(c);
-        int length = (uint8_t) c;
+        if(flag == 0){
+            reader.get(c);
+            decoded.push_back(c);
+        }
+        else{
+            reader.get(c);
+            int distance = (uint8_t) c;
+            reader.get(c);
+            int length = (uint8_t) c;
 
-        for(int k=0;k<length;k++){
-            uint8_t letter = decoded[decoded.size()-distance];
-            decoded.push_back(letter);
+            for(int k=0;k<length;k++){
+                uint8_t letter = decoded[decoded.size()-distance];
+                decoded.push_back(letter);
+            };
         };
     };
 
+    for(uint8_t letter : decoded){
+        std::cout << letter;
+    };
+    std::cout << "\n";
+    reader.close();
+    std::ofstream rewrite("output/decodedlzz7.txt",std::ios::binary);
+    if(!out){
+        std::cout << "error occurd while trying to make the file \n";
+        return 1;
+    };
+
+    for(uint8_t i : decoded){
+        rewrite.put(i);
+    };
 
     
 };
