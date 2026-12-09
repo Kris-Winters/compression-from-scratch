@@ -31,7 +31,7 @@ int main(){
         int length = 0;
         int best = 0;
         int b=0;
-        for(int k=0;k<i;k++){
+        for(int k=i-1;k>=0 && i-k<=255;k--){
             length = 0;
             if(input[k]==input[i]){
                 
@@ -62,5 +62,7 @@ int main(){
             i+=best-1;
         } 
     };
+
+
     
 };
