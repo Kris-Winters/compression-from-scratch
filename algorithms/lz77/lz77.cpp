@@ -36,7 +36,7 @@ int main(){
             if(input[k]==input[i]){
                 
                 
-                while(i+length<input.size() && input[k+length]==input[i+length]){
+                while(i+length<input.size() && input[k+length]==input[i+length]&&length<255){
                     length++;
                 };
                 if(length>best){
@@ -61,6 +61,35 @@ int main(){
         if(best>0){
             i+=best-1;
         } 
+    };
+    out.close();
+    std::ifstream reader("output/lz77.lz7",std::ios::binary);
+    if(!reader){
+        std::cout << "error occurd while trying to read the file \n";
+        return 1;
+    };
+
+    std::vector<uint8_t> decoded = {};
+
+    reader.get(c);
+    int flag = (uint8_t) c;
+    std::cout << flag << "\n";
+
+    if(flag == 0){
+        reader.get(c);
+        std::cout << c;
+        decoded.push_back(c);
+    }
+    else{
+        reader.get(c);
+        int distance = (uint8_t) c;
+        reader.get(c);
+        int length = (uint8_t) c;
+
+        for(int k=0;k<length;k++){
+            uint8_t letter = decoded[decoded.size()-distance];
+            decoded.push_back(letter);
+        };
     };
 
 
