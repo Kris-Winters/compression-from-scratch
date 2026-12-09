@@ -9,7 +9,7 @@ int main(){
     
     std::ifstream in("testdata/alice29.txt",std::ios::binary);
     if (!in) {
-            std::cout << "can not open ananas.txt\n";
+            std::cout << "can not open the input file\n";
             return 1;
         }
 
@@ -19,7 +19,6 @@ int main(){
         
         input.push_back(c);
     };
-    std::cout << input.size()<<"\n";
 
     std::ofstream out("output/lz77.lz7",std::ios::binary);
     if(!out){
@@ -45,16 +44,13 @@ int main(){
                 };      
             }    
         };
-        std::cout<< i << input[i];
         if(best>0){
-            std::cout << " found at index "<< b<< " length "<< best<< "\n";
             out.put(1);
             out.put(i-b);
             out.put(best);
-            
+
         }
         else{
-            std::cout << " new \n";
             out.put(0);
             out.put(input[i]);
         }
@@ -91,10 +87,6 @@ int main(){
         };
     };
 
-    for(uint8_t letter : decoded){
-        std::cout << letter;
-    };
-    std::cout << "\n";
     reader.close();
     std::ofstream rewrite("output/decodedlzz7.txt",std::ios::binary);
     if(!out){
