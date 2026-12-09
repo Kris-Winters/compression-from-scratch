@@ -88,8 +88,8 @@ int main(){
     };
 
     reader.close();
-    std::ofstream rewrite("output/decodedlzz7.txt",std::ios::binary);
-    if(!out){
+    std::ofstream rewrite("output/decodedlz77.txt",std::ios::binary);
+    if(!rewrite){
         std::cout << "error occurd while trying to make the file \n";
         return 1;
     };
